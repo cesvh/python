@@ -13,7 +13,11 @@ def descargar_youtube(
     if modo == "audio":
         opciones = {
             "format": "bestaudio/best",
-            "outtmpl": os.path.join(carpeta_salida, "%(title)s.%(ext)s"),
+            "outtmpl": os.path.join(
+                carpeta_salida,
+                "%(autonumber)02d-%(title)s.%(ext)s"
+            ),
+            "autonumber_start": 1,
             "noplaylist": False,
             "ignoreerrors": True,
             "quiet": False,
@@ -29,7 +33,11 @@ def descargar_youtube(
     elif modo == "video":
         opciones = {
             "format": "bestvideo+bestaudio/best",
-            "outtmpl": os.path.join(carpeta_salida, "%(title)s.%(ext)s"),
+            "outtmpl": os.path.join(
+                carpeta_salida,
+                "%(autonumber)02d-%(title)s.%(ext)s"
+            ),
+            "autonumber_start": 1,
             "merge_output_format": "mp4",
             "noplaylist": False,
             "ignoreerrors": True,
